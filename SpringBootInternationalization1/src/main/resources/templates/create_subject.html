@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Subject</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Create New Subject</h1>
+        <form th:action="@{/subjects/new}" th:object="${subject}" method="post">
+            <div class="form-group">
+                <label for="subjectName">Name:</label>
+                <input type="text" id="subjectName" th:field="*{subjectName}" class="form-control" />
+                <div th:if="${#fields.hasErrors('subjectName')}" th:errors="*{subjectName}" class="text-danger"></div>
+            </div>
+            <div class="form-group">
+                <label for="subjectCode">Code:</label>
+                <input type="text" id="subjectCode" th:field="*{subjectCode}" class="form-control" />
+                <div th:if="${#fields.hasErrors('subjectCode')}" th:errors="*{subjectCode}" class="text-danger"></div>
+            </div>
+            <div class="form-group">
+                <label for="description">Description:</label>
+                <textarea id="description" th:field="*{description}" class="form-control"></textarea>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Create</button>
+                <a href="/subjects" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
